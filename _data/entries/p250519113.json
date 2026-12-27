@@ -1,0 +1,15 @@
+{
+  "key": "p250519113",
+  "kind": "preprint",
+  "title": "Heat kernel estimate on weighted Riemannian manifolds under lower N-Ricci curvature bounds with ε-range and it's application",
+  "titleEn": "",
+  "authors": "Wen-Qi Li, Zhikai Zhang",
+  "arxiv": "2505.19113",
+  "year": "2025",
+  "order": "20250519113",
+  "journal": "",
+  "doi": "",
+  "url": "",
+  "zh": "在 ε 范围的 N-Ricci 曲率下界条件下，我们证明加权热方程正解的抛物型 Harnack 不等式，得到加权热核的双边高斯估计，并给出加权 Laplace 算子的特征值下界。",
+  "en": "On a weighted Riemannian manifold with a lower N-Ricci curvature bound in the ε-range, we prove a parabolic Harnack inequality, two-sided Gaussian estimates for the weighted heat kernel and lower bounds for eigenvalues of the weighted Laplacian."
+}
