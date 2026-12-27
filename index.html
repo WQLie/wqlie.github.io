@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李文琦 · Li Wen-Qi — 华东师范大学</title>
+<meta name="description" content="李文琦，华东师范大学数学科学学院博士研究生。研究几何分析、Ricci 流和曲率与拓扑。">
+<link rel="canonical" href="https://wqlie.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://wqlie.github.io/">
+<link rel="alternate" hreflang="en" href="https://wqlie.github.io/en.html">
+<link rel="alternate" hreflang="x-default" href="https://wqlie.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%232b5a7e'/%3E%3Ccircle cx='17' cy='15' r='11' fill='%23f1d488'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23b94422'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="academic.css">
+<script src="heat.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+  <h1><span>李文琦</span> <span lang="en">Li Wen-Qi</span></h1>
+  <nav aria-label="语言"><span lang="zh-CN" aria-current="page">中文</span><span aria-hidden="true" class="sep">/</span><a href="en.html" lang="en" hreflang="en">English</a></nav>
+</header>
+<div class="intro">
+  <div class="profile">
+    <div class="affiliation">
+      <p><a href="https://math.ecnu.edu.cn/">华东师范大学数学科学学院</a> · 博士研究生</p><p class="place">中国上海，200241</p>
+    </div>
+    <section aria-labelledby="research" class="research">
+      <h2 id="research">研究方向</h2>
+      <p>我的研究方向是几何分析。我主要研究 Ricci 流的奇点、Ricci 孤立子的刚性，以及曲率与流形拓扑的关系。</p>
+    </section>
+    <div class="shortcuts"><a href="#papers">论文与预印本</a><span>·</span><a href="https://liwenqi-yezihao.github.io/">数学通信 ↗</a></div>
+  </div>
+  <figure id="flow">
+    <img width="1080" height="368" src="ricci-heat.png" alt="随着圆球在 Ricci 流下收缩，球面上的高温区扩散，峰值逐渐降低。">
+    <div class="times"><span><i>t</i> = 0</span><span><i>t</i> = 0.15</span><span><i>t</i> = 0.32</span></div>
+    <figcaption>Ricci 流下收缩球面上的热扩散</figcaption>
+    <details id="model">
+      <summary>模型与演示</summary>
+      <div class="modelbody">
+        <p>从单位圆球出发，让度量和温度同时演化。球面半径为 √(1 − 2t)，颜色从蓝到红表示温度由低到高。三图采用同一对数色标。</p>
+        <p class="math">∂<sub>t</sub>g = −2 Ric(g), &nbsp; g(t) = (1 − 2t) g<sub>0</sub><br>∂<sub>t</sub>u = Δ<sub>g(t)</sub>u, &nbsp; u(x, 0) = ((1 + p · x)/2)<sup>24</sup></p>
+        <p>其中 p 是球面上的固定点。把初值展开成勒让德多项式后，ℓ 阶分量随时间乘以 (1 − 2t)<sup>ℓ(ℓ+1)/2</sup>。</p>
+        <div id="explore" hidden>
+          <canvas width="400" height="400" role="img" aria-label="当前时刻的球面温度分布"></canvas>
+          <label for="time">演化时间 <i>t</i> = <output id="value" for="time">0.15</output></label>
+          <input id="time" type="range" step="0.005" min="0" max="0.45" value="0.15">
+          <p class="reading"><span>半径 <output id="radius" for="time"></output></span><span>最高温度 <output id="peak" for="time"></output></span></p>
+        </div>
+      </div>
+    </details>
+  </figure>
+</div>
+<section class="block" aria-labelledby="papers">
+  <h2 id="papers">论文与预印本</h2>
+  <ol class="papers" reversed>
+    <li id="paper-2612-33116">
+      <div class="number">[2]</div>
+      <div class="cite">
+        <h3 lang="en"><a href="https://arxiv.org/abs/2612.33116">On the classification of four-dimensional κ-solutions to the Ricci flow</a></h3>
+        <p class="authors" lang="en">Wen-Qi Li, Yuanyuan Qu, Xingyu Song, Ling Wu<span aria-hidden="true"> · </span><time datetime="2026">2026</time></p>
+        <div class="links"><a href="https://arxiv.org/abs/2612.33116">arXiv:2612.33116</a><a href="https://arxiv.org/pdf/2612.33116" aria-label="PDF · On the classification of four-dimensional κ-solutions to the Ricci flow">PDF</a></div>
+        <details class="abstract">
+          <summary>内容简介</summary>
+          <p>在向后渐近于收缩圆柱 ℝ² × S² 的四维 κ-解中，二次模态的秩刻画了流形是否紧致。秩为二时，Bamler–Lai 渐近不变量在相差固定微分同胚和时间平移的意义下确定该流。</p>
+        </details>
+      </div>
+    </li>
+    <li id="paper-2608-24394">
+      <div class="number">[1]</div>
+      <div class="cite">
+        <h3 lang="en"><a href="https://arxiv.org/abs/2608.24394">Positive Bakry–Émery Ricci Curvature on Homotopy Spheres</a></h3>
+        <p class="authors" lang="en">Wen-Qi Li<span aria-hidden="true"> · </span><time datetime="2026">2026</time></p>
+        <div class="links"><a href="https://arxiv.org/abs/2608.24394">arXiv:2608.24394</a><a href="https://arxiv.org/pdf/2608.24394" aria-label="PDF · Positive Bakry–Émery Ricci Curvature on Homotopy Spheres">PDF</a></div>
+        <details class="abstract">
+          <summary>内容简介</summary>
+          <p>每个维数至少为七的光滑同伦球面都容许正 Bakry–Émery Ricci 曲率。在 8k + 1 和 8k + 2 维（k ≥ 1），其中一些同伦球面却不容许非负 Ricci 曲率度量，由此得到 Wei–Wylie 问题的反例。</p>
+        </details>
+      </div>
+    </li>
+  </ol>
+</section>
+<section class="block writing" aria-labelledby="writing">
+  <h2 id="writing">数学写作</h2>
+  <p>我和叶子豪共同维护博客<a href="https://liwenqi-yezihao.github.io/">《数学通信》</a>，分享论文解读、数学视频和学习资料。</p>
+  <ul>
+    <li><a href="https://liwenqi-yezihao.github.io/escape.html">迭代 100 次，就能判定有界吗？</a></li>
+    <li><a href="https://liwenqi-yezihao.github.io/julia.html">Julia 集为什么像一只兔子？</a></li>
+  </ul>
+</section>
+</main>
+<footer><span>更新于 2026 年 12 月 27 日</span>
+  <a href="https://github.com/WQLie/wqlie.github.io/edit/main/index.html" title="在 GitHub 编辑，提交需有写入权限">在 GitHub 编辑本页</a>
+</footer>
+</body>
+</html>
