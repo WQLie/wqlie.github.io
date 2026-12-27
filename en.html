@@ -4,21 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Li Wen-Qi · 李文琦 — East China Normal University</title>
-<meta name="description" content="Li Wen-Qi, PhD student at East China Normal University. Geometric analysis, Ricci flow, and curvature and topology.">
+<meta name="description" content="Li Wen-Qi · PhD student at East China Normal University. Geometric analysis, Ricci flow, and curvature and topology.">
 <link rel="canonical" href="https://wqlie.github.io/en.html">
 <link rel="alternate" hreflang="zh-CN" href="https://wqlie.github.io/">
 <link rel="alternate" hreflang="en" href="https://wqlie.github.io/en.html">
 <link rel="alternate" hreflang="x-default" href="https://wqlie.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%232b5a7e'/%3E%3Ccircle cx='17' cy='15' r='11' fill='%23f1d488'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23b94422'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="academic.css">
+<link rel="stylesheet" href="academic.css?v=20261228">
 <script src="heat.js" defer></script>
 </head>
 <body>
-<main>
 <header>
   <h1><span>Li Wen-Qi</span> <span lang="zh-CN">李文琦</span></h1>
   <nav aria-label="Language"><a href="./" lang="zh-CN" hreflang="zh-CN">中文</a><span aria-hidden="true" class="sep">/</span><span lang="en" aria-current="page">English</span></nav>
 </header>
+<nav class="sections" aria-label="Main navigation">
+    <a href="en.html" aria-current="page">Home</a>
+    <a href="papers-en.html">Papers</a>
+    <a href="lecture-notes-en.html">Lecture Notes</a>
+    <a href="other-en.html">Other</a>
+</nav>
+<main>
 <div class="intro">
   <div class="profile">
     <div class="affiliation">
@@ -28,7 +34,7 @@
       <h2 id="research">Research interests</h2>
       <p>I work in geometric analysis. My interests include singularities of the Ricci flow, rigidity of Ricci solitons, and the interplay between curvature and topology.</p>
     </section>
-    <div class="shortcuts"><a href="#papers">Papers and preprints</a><span>·</span><a href="https://liwenqi-yezihao.github.io/en.html">Mathematics in Conversation ↗</a></div>
+    <p class="shortcuts" id="writing">Zihao Ye and I write and maintain <a href="https://liwenqi-yezihao.github.io/en.html"><i>Mathematics in Conversation</i></a> together.</p>
   </div>
   <figure id="flow">
     <img width="1080" height="368" src="ricci-heat.png" alt="Three shrinking round spheres under Ricci flow. A hot spot spreads over the surface as its peak temperature falls.">
@@ -37,7 +43,7 @@
     <details id="model">
       <summary>Model and demonstration</summary>
       <div class="modelbody">
-        <p>The unit sphere shrinks to radius √(1 − 2t). Blue denotes lower temperatures and red higher ones. All three plots use the same logarithmic color scale.</p>
+        <p>The round unit two-sphere shrinks to radius √(1 − 2t). Blue denotes lower temperatures and red higher ones. All three plots use the same logarithmic color scale.</p>
         <p class="math">∂<sub>t</sub>g = −2 Ric(g), &nbsp; g(t) = (1 − 2t) g<sub>0</sub><br>∂<sub>t</sub>u = Δ<sub>g(t)</sub>u, &nbsp; u(x, 0) = ((1 + p · x)/2)<sup>24</sup></p>
         <p>Here p is a fixed point of the unit sphere. In the Legendre expansion of the initial temperature, the mode of degree ℓ is multiplied by (1 − 2t)<sup>ℓ(ℓ+1)/2</sup>.</p>
         <div id="explore" hidden>
@@ -51,13 +57,29 @@
   </figure>
 </div>
 <section class="block" aria-labelledby="papers">
-  <h2 id="papers">Papers and preprints</h2>
-  <ol class="papers" reversed>
+  <div class="section-title"><h2 id="papers">Recent papers</h2>
+    <a href="papers-en.html">All 8 papers →</a>
+  </div>
+  <ol class="papers" reversed start="8">
+    <li id="paper-2612-34941">
+      <div class="number">[8]</div>
+      <div class="cite">
+        <h3 lang="en"><a href="https://arxiv.org/abs/2612.34941">Distance distortion, heat kernel estimates and backward pseudolocality for complete Ricci flows with bounded scalar curvature</a></h3>
+        <p class="authors" lang="en">Wen-Qi Li, Yuanyuan Qu, Xingyu Song, Ling Wu<span aria-hidden="true"> · </span><time datetime="2026">2026</time></p>
+        
+        <div class="links"><a href="https://arxiv.org/abs/2612.34941">arXiv:2612.34941</a><a href="https://arxiv.org/pdf/2612.34941" aria-label="PDF · Distance distortion, heat kernel estimates and backward pseudolocality for complete Ricci flows with bounded scalar curvature">PDF</a></div>
+        <details class="abstract">
+          <summary>Summary</summary>
+          <p>For complete Ricci flows with bounded scalar curvature, we estimate distance distortion without a lower bound on the initial entropy. We also prove two-sided Gaussian bounds for the heat kernel and backward pseudolocality in all dimensions.</p>
+        </details>
+      </div>
+    </li>
     <li id="paper-2612-33116">
-      <div class="number">[2]</div>
+      <div class="number">[7]</div>
       <div class="cite">
         <h3 lang="en"><a href="https://arxiv.org/abs/2612.33116">On the classification of four-dimensional κ-solutions to the Ricci flow</a></h3>
         <p class="authors" lang="en">Wen-Qi Li, Yuanyuan Qu, Xingyu Song, Ling Wu<span aria-hidden="true"> · </span><time datetime="2026">2026</time></p>
+        
         <div class="links"><a href="https://arxiv.org/abs/2612.33116">arXiv:2612.33116</a><a href="https://arxiv.org/pdf/2612.33116" aria-label="PDF · On the classification of four-dimensional κ-solutions to the Ricci flow">PDF</a></div>
         <details class="abstract">
           <summary>Summary</summary>
@@ -65,30 +87,10 @@
         </details>
       </div>
     </li>
-    <li id="paper-2608-24394">
-      <div class="number">[1]</div>
-      <div class="cite">
-        <h3 lang="en"><a href="https://arxiv.org/abs/2608.24394">Positive Bakry–Émery Ricci Curvature on Homotopy Spheres</a></h3>
-        <p class="authors" lang="en">Wen-Qi Li<span aria-hidden="true"> · </span><time datetime="2026">2026</time></p>
-        <div class="links"><a href="https://arxiv.org/abs/2608.24394">arXiv:2608.24394</a><a href="https://arxiv.org/pdf/2608.24394" aria-label="PDF · Positive Bakry–Émery Ricci Curvature on Homotopy Spheres">PDF</a></div>
-        <details class="abstract">
-          <summary>Summary</summary>
-          <p>Every smooth homotopy sphere of dimension at least seven admits positive Bakry–Émery Ricci curvature. In dimensions 8k + 1 and 8k + 2 for k ≥ 1, some of these spheres admit no metric of nonnegative Ricci curvature. This gives counterexamples to a question of Wei and Wylie.</p>
-        </details>
-      </div>
-    </li>
   </ol>
 </section>
-<section class="block writing" aria-labelledby="writing">
-  <h2 id="writing">Mathematical writing</h2>
-  <p>I co-edit <a href="https://liwenqi-yezihao.github.io/en.html"><i>Mathematics in Conversation</i></a> with Zihao Ye. We share expository articles, videos and study materials. The articles are in Chinese with English summaries.</p>
-  <ul>
-    <li><a href="https://liwenqi-yezihao.github.io/escape.html#summary">Can 100 iterations settle Mandelbrot membership?</a></li>
-    <li><a href="https://liwenqi-yezihao.github.io/julia.html#summary">What gives the Douady rabbit its shape?</a></li>
-  </ul>
-</section>
 </main>
-<footer><span>Last updated 27 December 2026</span>
+<footer><span>Last updated 28 December 2026</span>
   <a href="https://github.com/WQLie/wqlie.github.io/edit/main/en.html" title="Edit on GitHub. Direct commits require write access.">Edit this page on GitHub</a>
 </footer>
 </body>
