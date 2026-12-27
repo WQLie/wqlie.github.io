@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture Notes — Li Wen-Qi · 李文琦</title>
-<meta name="description" content="Li Wen-Qi · Lecture notes and an interactive example of the heat equation on a shrinking sphere.">
+<meta name="description" content="Li Wen-Qi · Lecture Notes">
 <link rel="canonical" href="https://wqlie.github.io/lecture-notes-en.html">
 <link rel="alternate" hreflang="zh-CN" href="https://wqlie.github.io/lecture-notes.html">
 <link rel="alternate" hreflang="en" href="https://wqlie.github.io/lecture-notes-en.html">
 <link rel="alternate" hreflang="x-default" href="https://wqlie.github.io/lecture-notes.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%232b5a7e'/%3E%3Ccircle cx='17' cy='15' r='11' fill='%23f1d488'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23b94422'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="academic.css?v=20261228">
-<script src="heat.js" defer></script>
+
 </head>
 <body>
 <header>
@@ -27,38 +27,6 @@
 <main>
 <section class="subpage" aria-labelledby="notes">
   <div class="section-title"><h2 id="notes">Lecture Notes</h2></div>
-  <article class="teaching">
-    <div>
-      <p class="muted">Interactive example</p>
-      <h3>The heat equation on a shrinking sphere</h3>
-      <p>How does a hot spot spread over a sphere whose radius is itself shrinking?</p>
-      <p>Start with the round unit two-sphere and evolve its metric by Ricci flow. Since the metric changes by a spatially constant factor, the heat equation becomes</p>
-      <p class="math">∂<sub>t</sub>u = (1 − 2t)<sup>−1</sup> Δ<sub>g₀</sub>u, &nbsp; 0 ≤ t &lt; ½.</p>
-      <p>Introduce a new time variable</p>
-      <p class="math">τ = −½ log(1 − 2t).</p>
-      <p>In the variable τ this is the ordinary heat equation on the fixed unit sphere. As t tends to 1/2, τ tends to infinity and the temperature approaches its initial average.</p>
-      <p class="exercise"><b>Exercise.</b> Use spherical coordinates to check that the initial temperature in the illustration has average 1/25 on the unit sphere.</p>
-    </div>
-    <figure id="flow">
-    <img width="1080" height="368" src="ricci-heat.png" alt="Three shrinking round spheres under Ricci flow. A hot spot spreads over the surface as its peak temperature falls.">
-    <div class="times"><span><i>t</i> = 0</span><span><i>t</i> = 0.15</span><span><i>t</i> = 0.32</span></div>
-    <figcaption>Heat diffusion on a sphere shrinking by Ricci flow</figcaption>
-    <details id="model" open>
-      <summary>Model and demonstration</summary>
-      <div class="modelbody">
-        <p>The round unit two-sphere shrinks to radius √(1 − 2t). Blue denotes lower temperatures and red higher ones. All three plots use the same logarithmic color scale.</p>
-        <p class="math">∂<sub>t</sub>g = −2 Ric(g), &nbsp; g(t) = (1 − 2t) g<sub>0</sub><br>∂<sub>t</sub>u = Δ<sub>g(t)</sub>u, &nbsp; u(x, 0) = ((1 + p · x)/2)<sup>24</sup></p>
-        <p>Here p is a fixed point of the unit sphere. In the Legendre expansion of the initial temperature, the mode of degree ℓ is multiplied by (1 − 2t)<sup>ℓ(ℓ+1)/2</sup>.</p>
-        <div id="explore" hidden>
-          <canvas width="400" height="400" role="img" aria-label="Temperature on the sphere at the selected time"></canvas>
-          <label for="time">Time <i>t</i> = <output id="value" for="time">0.15</output></label>
-          <input id="time" type="range" step="0.005" min="0" max="0.45" value="0.15">
-          <p class="reading"><span>Radius <output id="radius" for="time"></output></span><span>Peak temperature <output id="peak" for="time"></output></span></p>
-        </div>
-      </div>
-    </details>
-  </figure>
-  </article>
 </section>
 </main>
 <footer><span>Last updated 28 December 2026</span>

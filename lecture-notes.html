@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>讲义 — 李文琦 · Li Wen-Qi</title>
-<meta name="description" content="李文琦 · 讲义与互动示例。收缩球面上的热方程。">
+<meta name="description" content="李文琦 · 讲义">
 <link rel="canonical" href="https://wqlie.github.io/lecture-notes.html">
 <link rel="alternate" hreflang="zh-CN" href="https://wqlie.github.io/lecture-notes.html">
 <link rel="alternate" hreflang="en" href="https://wqlie.github.io/lecture-notes-en.html">
 <link rel="alternate" hreflang="x-default" href="https://wqlie.github.io/lecture-notes.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%232b5a7e'/%3E%3Ccircle cx='17' cy='15' r='11' fill='%23f1d488'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23b94422'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="academic.css?v=20261228">
-<script src="heat.js" defer></script>
+
 </head>
 <body>
 <header>
@@ -27,38 +27,6 @@
 <main>
 <section class="subpage" aria-labelledby="notes">
   <div class="section-title"><h2 id="notes">讲义</h2></div>
-  <article class="teaching">
-    <div>
-      <p class="muted">互动示例</p>
-      <h3>收缩球面上的热方程</h3>
-      <p>如果在球面上加热一小块区域，球面本身也在收缩，热量会怎样扩散？</p>
-      <p>让单位二维圆球沿 Ricci 流演化。由于度量只相差一个随时间变化的常数因子，热方程可以写成</p>
-      <p class="math">∂<sub>t</sub>u = (1 − 2t)<sup>−1</sup> Δ<sub>g₀</sub>u, &nbsp; 0 ≤ t &lt; ½.</p>
-      <p>作时间变换</p>
-      <p class="math">τ = −½ log(1 − 2t).</p>
-      <p>关于新时间 τ，方程就是固定单位球面上的热方程。随着 t 趋近 1/2，τ 趋向无穷大，球面上的温度逐渐趋于初始温度的平均值。</p>
-      <p class="exercise"><b>练习</b>　用球坐标验证，图中初始温度在单位球面上的平均值为 1/25。</p>
-    </div>
-    <figure id="flow">
-    <img width="1080" height="368" src="ricci-heat.png" alt="随着圆球在 Ricci 流下收缩，球面上的高温区扩散，峰值逐渐降低。">
-    <div class="times"><span><i>t</i> = 0</span><span><i>t</i> = 0.15</span><span><i>t</i> = 0.32</span></div>
-    <figcaption>Ricci 流下收缩球面上的热扩散</figcaption>
-    <details id="model" open>
-      <summary>模型与演示</summary>
-      <div class="modelbody">
-        <p>从单位二维球面出发，让度量和温度同时演化。球面半径为 √(1 − 2t)，颜色从蓝到红表示温度由低到高。三图采用同一对数色标。</p>
-        <p class="math">∂<sub>t</sub>g = −2 Ric(g), &nbsp; g(t) = (1 − 2t) g<sub>0</sub><br>∂<sub>t</sub>u = Δ<sub>g(t)</sub>u, &nbsp; u(x, 0) = ((1 + p · x)/2)<sup>24</sup></p>
-        <p>其中 p 是球面上的固定点。把初值展开成勒让德多项式后，ℓ 阶分量随时间乘以 (1 − 2t)<sup>ℓ(ℓ+1)/2</sup>。</p>
-        <div id="explore" hidden>
-          <canvas width="400" height="400" role="img" aria-label="当前时刻的球面温度分布"></canvas>
-          <label for="time">演化时间 <i>t</i> = <output id="value" for="time">0.15</output></label>
-          <input id="time" type="range" step="0.005" min="0" max="0.45" value="0.15">
-          <p class="reading"><span>半径 <output id="radius" for="time"></output></span><span>最高温度 <output id="peak" for="time"></output></span></p>
-        </div>
-      </div>
-    </details>
-  </figure>
-  </article>
 </section>
 </main>
 <footer><span>更新于 2026 年 12 月 28 日</span>
