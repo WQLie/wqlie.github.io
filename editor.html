@@ -1,0 +1,227 @@
+---
+layout: null
+initial:
+  - {"key":"p261234941","base":true,"kind":"preprint","title":"Distance distortion, heat kernel estimates and backward pseudolocality for complete Ricci flows with bounded scalar curvature","titleEn":"","authors":"Wen-Qi Li, Yuanyuan Qu, Xingyu Song, Ling Wu","arxiv":"2612.34941","year":"2026","order":"20261234941","journal":"","doi":"","url":"","zh":"对标量曲率有界的完备 Ricci 流，我们在不假设初始熵有统一下界的条件下得到距离畸变估计，并证明热核的双边高斯估计和任意维数的向后伪局部性估计。","en":"For complete Ricci flows with bounded scalar curvature, we estimate distance distortion without a lower bound on the initial entropy. We also prove two-sided Gaussian bounds for the heat kernel and backward pseudolocality in all dimensions."}
+  - {"key":"p261233116","base":true,"kind":"preprint","title":"On the classification of four-dimensional κ-solutions to the Ricci flow","titleEn":"","authors":"Wen-Qi Li, Yuanyuan Qu, Xingyu Song, Ling Wu","arxiv":"2612.33116","year":"2026","order":"20261233116","journal":"","doi":"","url":"","zh":"对向后渐近于收缩圆柱 ℝ² × S² 的四维 κ-解，流形紧致当且仅当二次模态的秩为二。此时，Bamler–Lai 渐近不变量在相差固定微分同胚和时间平移的意义下确定该流。","en":"For four-dimensional κ-solutions asymptotic to the shrinking cylinder ℝ² × S² backwards in time, compactness is equivalent to the quadratic mode having rank two. In that case the Bamler–Lai invariant determines the flow up to a fixed diffeomorphism and a time shift."}
+  - {"key":"p261037151","base":true,"kind":"preprint","title":"Rigidity of Constant-Scalar-Curvature Ricci Shrinkers with Totally Geodesic Focal Set","titleEn":"","authors":"Fengjiang Li, Wenqi Li, Jianyu Ou, Yuanyuan Qu, Guoqiang Wu, Detang Zhou","arxiv":"2610.37151","year":"2026","order":"20261037151","journal":"","doi":"","url":"","zh":"设一个完备连通的梯度收缩 Ricci 孤立子具有常标量曲率。若势函数的焦集全测地，则其万有覆盖等距分裂为紧 Einstein 流形与欧氏空间的乘积。","en":"Consider a complete connected gradient Ricci shrinker with constant scalar curvature. If the focal set of its potential is totally geodesic, its universal cover splits isometrically as the product of a compact Einstein manifold and Euclidean space."}
+  - {"key":"p261011935","base":true,"kind":"preprint","title":"Rigidity of Kähler-Ricci Solitons with Constant Scalar Curvature","titleEn":"","authors":"Matheus Horácio, Wenqi Li, Jianyu Ou, Guoqiang Wu, Detang Zhou","arxiv":"2610.11935","year":"2026","order":"20261011935","journal":"","doi":"","url":"","zh":"对收缩型或扩张型的完备梯度 Kähler–Ricci 孤立子，若标量曲率为常数，则万有覆盖全纯等距分裂为 Kähler–Einstein 流形与复欧氏空间的乘积。","en":"A complete shrinking or expanding gradient Kähler–Ricci soliton with constant scalar curvature is rigid. Its universal cover splits holomorphically and isometrically into a Kähler–Einstein factor and a complex Euclidean space."}
+  - {"key":"p260936418","base":true,"kind":"preprint","title":"Kähler–Ricci Shrinkers with Constant Scalar Curvature Are Rigid","titleEn":"","authors":"Wenqi Li, Jianyu Ou, Guoqiang Wu, Detang Zhou","arxiv":"2609.36418","year":"2026","order":"20260936418","journal":"","doi":"","url":"","zh":"具有常标量曲率的完备梯度 Kähler–Ricci 收缩孤立子本身全纯等距分裂为 Kähler–Einstein 流形与复欧氏空间的乘积。在收缩常数归一化为 1/2 时，标量曲率等于前一因子的复维数。","en":"A complete gradient Kähler–Ricci shrinker of constant scalar curvature splits globally as a Kähler–Einstein manifold times a complex Euclidean space. With shrinking constant 1/2, the scalar curvature equals the complex dimension of the Einstein factor."}
+  - {"key":"p260824394","base":true,"kind":"preprint","title":"Positive Bakry–Émery Ricci Curvature on Homotopy Spheres","titleEn":"","authors":"Wen-Qi Li","arxiv":"2608.24394","year":"2026","order":"20260824394","journal":"","doi":"","url":"","zh":"每个维数至少为七的光滑同伦球面都容许正 Bakry–Émery Ricci 曲率。在 8k + 1 和 8k + 2 维（k ≥ 1），其中一些同伦球面却不容许非负 Ricci 曲率度量，由此得到 Wei–Wylie 问题的反例。","en":"Every smooth homotopy sphere of dimension at least seven admits positive Bakry–Émery Ricci curvature. In dimensions 8k + 1 and 8k + 2 for k ≥ 1, some of these spheres admit no metric of nonnegative Ricci curvature. This gives counterexamples to a question of Wei and Wylie."}
+  - {"key":"p231005583","base":true,"kind":"published","title":"New volume comparison results and volume growth rigidity of gradient Ricci almost solitons","titleEn":"","authors":"Li Wen-Qi","arxiv":"2310.05583","year":"2023","order":"20231005583","journal":"J. Math. Anal. Appl. 566 (2027), no. 1, 131007","doi":"10.1016/j.jmaa.2026.131007","url":"","zh":"在完备黎曼流形上，当 Bakry–Émery Ricci 曲率的下界随点变化时，仍可建立体积比较定理。通过构造扭曲积模型空间，可进一步得到梯度 Ricci 几乎孤立子的体积增长刚性。","en":"A volume comparison theorem on complete Riemannian manifolds allows the lower bound on Bakry–Émery Ricci curvature to vary from point to point. A twisted product model yields a volume growth rigidity theorem for gradient Ricci almost solitons."}
+---
+{% assign stock = page.initial %}
+{% assign records = '' | split: ',' %}
+{% for item in site.data.entries %}
+  {% assign changed = item[1] %}
+  {% if changed.key == item[0] %}{% assign records = records | push: changed %}{% endif %}
+{% endfor %}
+{% for original in stock %}
+  {% assign key = original.key %}
+  {% unless site.data.entries[key] %}{% assign records = records | push: original %}{% endunless %}
+{% endfor %}
+{% assign records = records | sort: 'order' | reverse %}
+{% assign journals = records | where: 'kind', 'published' %}
+{% assign drafts = records | where: 'kind', 'preprint' %}
+{% assign notes = records | where: 'kind', 'note' %}
+{% assign papers = journals | concat: drafts | sort: 'order' | reverse %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>添加论文与讲义 · 李文琦</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%232b5a7e'/%3E%3Ccircle cx='17' cy='15' r='11' fill='%23f1d488'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23b94422'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="academic.css?v=20261228">
+
+</head>
+<body>
+<header>
+  <h1><span>李文琦</span> <span lang="en">Li Wen-Qi</span></h1>
+  <a href="./">返回主页</a>
+</header>
+<nav class="sections" aria-label="主导航">
+    <a href="./">首页</a>
+    <a href="papers.html">论文 <span lang="en">Papers</span></a>
+    <a href="lecture-notes.html">讲义 <span lang="en">Lecture Notes</span></a>
+    <a href="other.html">其他 <span lang="en">Other</span></a>
+</nav>
+<main>
+<div id="source-records" hidden data-entries="{{ records | jsonify | escape }}"></div>
+<style>
+#desk{font:15px/1.7 var(--ui)}
+#desk [hidden]{display:none!important}
+#desk .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(130px,1fr);gap:18px}
+#desk label{display:block;min-width:0;color:var(--navy);margin:13px 0 0}
+#desk :is(input,select,textarea){display:block;margin-top:4px;width:100%;min-width:0;color:var(--ink);font:16px/1.55 var(--ui);padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:white}
+#desk textarea{resize:vertical}
+#desk :is(button,.go){display:inline-block;text-decoration:none;cursor:pointer;background:var(--navy);color:white;border:1px solid var(--navy);padding:9px 18px;border-radius:3px;font:15px/1.55 var(--ui)}
+#desk .minor{background:white;color:var(--link);border-color:var(--line)}
+#desk :is(button,.go):hover{background:var(--link);color:white}
+#desk :focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+#desk .help{color:var(--note);font-size:14px;margin:6px 0}
+#desk details{margin:17px 0}
+#desk summary{font-size:15px}
+#desk .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0}
+#desk .citation{border-left:2px solid var(--rust);padding:0 0 0 18px;margin:20px 0;font:17px/1.65 var(--serif);overflow-wrap:anywhere}
+#desk .citation p{margin-top:5px;white-space:pre-line}
+#desk #result{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:24px}
+#desk #rawEntry{font:14px/1.5 Consolas,monospace}
+#desk #alert{color:var(--rust);font-weight:600}
+@media(max-width:540px){#desk .row{display:block}}
+</style>
+<section class="subpage" id="desk" aria-labelledby="desk-title">
+  <div class="section-title"><h2 id="desk-title">添加论文与讲义</h2></div>
+  <p>填写条目，在下方预览后前往 GitHub 确认发布。中英文页面会同步更新，已发表论文和预印本各自编号。</p>
+  <p class="help">预览仅在本机生成。请只填写可公开的信息。只有具备仓库写入权限的账号才能直接发布。</p>
+  <noscript>请启用 JavaScript 后使用表单。</noscript>
+  <label>新增或修改<select id="choose"><option value="">新增条目</option></select></label>
+  <form id="record" autocomplete="off">
+    <div class="row">
+      <label>类型<select id="kind">
+        <option value="preprint">预印本</option><option value="published">已发表论文</option><option value="note">讲义</option>
+      </select></label>
+      <label>年份<input id="year" type="text" inputmode="numeric" pattern="[1-9][0-9]{3}" maxlength="4" required></label>
+    </div>
+    <label><span id="title-label">论文标题</span><input id="title" required></label>
+    <label id="translation" hidden>英文标题（可选）<input id="titleEn" lang="en"></label>
+    <label><span id="author-label">作者（按论文署名顺序）</span><input id="authors" required></label>
+    <div id="paperFields">
+      <label>arXiv 编号或链接（可选）<input id="arxiv" placeholder="例如 2612.34941" spellcheck="false"></label>
+      <p class="help" id="arxivHelp">填入编号后自动生成摘要页和 PDF 链接。已有预印本发表后，请从上方选中原条目并修改类型。</p>
+    </div>
+    <div id="publishedFields" hidden>
+      <label>期刊、卷期与页码<input id="journal" placeholder="例如 J. Math. Anal. Appl. 566 (2027), no. 1, 131007"></label>
+      <label>DOI 或 DOI 链接（可选）<input id="doi" spellcheck="false"></label>
+    </div>
+    <label><span id="url-label">另附 PDF（可选）</span><input id="url" placeholder="文件名或 https:// 开头的公开链接" spellcheck="false"></label>
+    <p class="help">本地 PDF 请先<a href="https://github.com/WQLie/wqlie.github.io/upload/main" target="_blank" rel="noopener noreferrer">上传到仓库根目录</a>并提交，再填写文件名，如 ricci-flow.pdf。网页上传每个文件上限 25 MiB。</p>
+    <details id="descriptions">
+      <summary>中英文简介（可选）</summary>
+      <label>中文简介<textarea rows="3" id="zh"></textarea></label>
+      <label>英文简介<textarea rows="3" id="en" lang="en"></textarea></label>
+    </details>
+    <p id="alert" role="alert"></p>
+    <button type="submit" id="previewButton" disabled>预览条目</button>
+  </form>
+  <section id="result" hidden tabindex="-1" aria-labelledby="result-title">
+    <h3 id="result-title">发布前核对</h3>
+    <div class="citation"><h3 id="displayTitle"></h3><p id="byline"></p><p id="displayDescription"></p><div id="references" class="tools"></div></div>
+    <p id="howto"></p>
+    <div class="tools">
+      <button id="copyEntry" class="minor" type="button">复制条目</button>
+      <a id="githubEntry" class="go" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">前往 GitHub</a>
+      <span id="copyStatus" role="status"></span>
+    </div>
+    <p>核对文件内容，点击 <b>Commit changes…</b>，选择直接提交到 <b>main</b>，再点 <b>Commit changes</b>。网站更新可能需要几分钟。</p>
+    <details id="manual"><summary>查看或手动复制条目</summary><label>文件内容<textarea id="rawEntry" rows="9" readonly></textarea></label></details>
+  </section>
+</section>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id)
+  const records=JSON.parse($('source-records').dataset.entries)
+  const github='https://github.com/WQLie/wqlie.github.io/'
+  const fields=['kind','title','titleEn','authors','arxiv','year','journal','doi','url','zh','en']
+  const labels={note:'讲义',preprint:'预印本',published:'已发表论文'}
+  const val=id=>$(id).value.trim()
+  const form=$('record')
+  const now=new Date()
+  const date=String(now.getFullYear())
+  const initialKind=location.hash==='#note'?'note':location.hash==='#published'?'published':'preprint'
+  const selected=()=>records.find(r=>r.key===val('choose'))
+  const cleanId=()=>val('arxiv').replace(/^(?:https:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\/|arxiv:\s*)/i,'').replace(/[?#].*$/,'').replace(/(?:v\d+)?(?:\.pdf)?\/?$/i,'')
+  const arxivRE=/^\d{2}(?:0[1-9]|1[0-2])\.\d{4,5}$/
+  const hide=()=>{$('alert').textContent='';$('result').hidden=true;$('copyStatus').textContent=''}
+  function sync(){
+    const note=val('kind')==='note',published=val('kind')==='published'
+    $('translation').hidden=!note
+    $('paperFields').hidden=note
+    $('publishedFields').hidden=!published
+    $('url').required=note
+    $('authors').required=!note
+    $('journal').required=published
+    $('title-label').textContent=note?'讲义标题':'论文标题'
+    $('author-label').textContent=note?'作者（可选）':'作者（按论文署名顺序）'
+    $('url-label').textContent=note?'讲义 PDF 文件名或公开链接':'PDF 文件名或公开链接（可选）'
+  }
+  function load(){
+    const r=selected()
+    form.reset()
+    for(const id of fields)$(id).value=r?.[id]??(id==='year'?date:id==='kind'?initialKind:'')
+    $('descriptions').open=!!(r?.en||r?.zh)
+    hide();sync()
+  }
+  function validLink(url){
+    if(/^[A-Za-z0-9][A-Za-z0-9_.-]*\.pdf$/i.test(url))return true
+    if(!/^https:\/\/[^\s\\]+$/i.test(url))return false
+    try{const u=new URL(url);return !!u.hostname&&!u.username&&!u.password}catch{return false}
+  }
+  function warn(id,text){$('alert').textContent=text;$(id).focus()}
+  function reference(name,url){
+    const link=document.createElement('a')
+    link.textContent=name;link.href=url;link.target='_blank';link.rel='noopener noreferrer'
+    $('references').append(link)
+  }
+  function preview(ev){
+    ev.preventDefault();hide()
+    const old=selected(),kind=val('kind'),isNote=kind==='note',pub=kind==='published',year=val('year')
+    const title=val('title'),authors=val('authors'),titleEn=isNote?val('titleEn'):'',url=val('url')
+    const arxiv=isNote?'':cleanId(),journal=pub?val('journal'):''
+    const doi=pub?val('doi').replace(/^(?:https:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i,''):''
+    if(!title)return warn('title','请填写标题。')
+    if(!isNote&&!authors)return warn('authors','请填写作者。')
+    if(!isNote&&val('arxiv')&&!arxivRE.test(arxiv))return warn('arxiv','请检查 arXiv 编号，例如 2612.34941。')
+    if(pub&&!journal)return warn('journal','请填写期刊信息。')
+    if(pub&&val('doi')&&!/^10\.\d{4,9}\/\S+$/.test(doi))return warn('doi','请填写以 10. 开头的 DOI 或完整 DOI 链接。')
+    if((url||isNote)&&!validLink(url))return warn('url','请填公开的 HTTPS 链接，或使用英文字母、数字、短横线和下划线命名的 PDF 文件。')
+    const normalize=t=>t.trim().replace(/\s+/g,' ').toLowerCase()
+    const key=old?.key||(arxiv?'p'+arxiv.replace('.',''):(isNote?'n':'p')+Date.now())
+    if(!/^[a-z][a-z0-9-]*$/.test(key))return warn('choose','请检查原条目标识。')
+    const duplicate=records.find(r=>r!==old&&(key===r.key||arxiv&&arxiv===r.arxiv||doi&&normalize(doi)===normalize(r.doi||'')||
+      (isNote===(r.kind==='note')&&normalize(title)===normalize(r.title))))
+    if(duplicate)return warn('choose','已有相同条目。请在“新增或修改”中选择原条目。')
+    const suffix=arxiv?arxiv.slice(2).replace('.','').padEnd(7,'0'):String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+String(Math.floor((now.getHours()*60+now.getMinutes())/2)).padStart(3,'0')
+    const order=old&&String(old.year)===year&&old.arxiv===arxiv&&old.order?String(old.order):year+suffix
+    const data={key,kind,title,titleEn,authors,arxiv,year,order,journal,doi,url,zh:val('zh'),en:val('en')}
+    const text=JSON.stringify(data,null,2)+'\n',file='_data/entries/'+key+'.json'
+    const edit=old&&!old.base
+    const create=github+'new/main?filename='+file
+    const full=create+'&value='+encodeURIComponent(text)
+    const paste=edit||full.length>7000
+    $('rawEntry').value=text
+    $('githubEntry').href=edit?github+'edit/main/'+file:paste?create:full
+    $('displayTitle').textContent=title
+    $('byline').textContent=[labels[kind],year,authors,journal].filter(Boolean).join(' · ')
+    $('displayDescription').textContent=[titleEn,data.zh,data.en].filter(Boolean).join('\n')
+    $('references').replaceChildren()
+    if(arxiv)reference('arXiv:'+arxiv,'https://arxiv.org/abs/'+arxiv)
+    if(doi)reference('DOI','https://doi.org/'+doi)
+    if(url||arxiv)reference('PDF',url||'https://arxiv.org/pdf/'+arxiv)
+    $('howto').textContent=paste?'先复制条目，再前往 GitHub。点击文件正文，按 Ctrl+A 全选并按 Ctrl+V 粘贴。':'前往 GitHub 后，文件名与内容会自动填好。如果正文为空，请复制条目并粘贴到正文区。'
+    $('manual').open=false
+    $('result').hidden=false
+    $('result').focus({preventScroll:true})
+    $('result').scrollIntoView({block:'start'})
+  }
+  $('copyEntry').onclick=async()=>{
+    try{await navigator.clipboard.writeText($('rawEntry').value);$('copyStatus').textContent='已复制'}
+    catch{$('manual').open=true;$('rawEntry').focus();$('rawEntry').select();$('copyStatus').textContent='已选中，请手动复制。'}
+  }
+  for(const r of records)$('choose').add(new Option(labels[r.kind]+' · '+r.title,r.key))
+  $('choose').onchange=load
+  form.oninput=hide
+  $('kind').onchange=()=>{hide();sync()}
+  $('arxiv').oninput=()=>{
+    const id=cleanId()
+    if(val('kind')==='preprint'&&arxivRE.test(id))$('year').value='20'+id.slice(0,2)
+  }
+  form.onsubmit=preview
+  load()
+  $('previewButton').disabled=false
+})()
+</script>
+
+</main>
+</body>
+</html>

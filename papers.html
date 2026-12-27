@@ -1,3 +1,22 @@
+---
+layout: null
+---
+{% assign origin = site.pages | where: 'name', 'editor.html' | first %}
+{% assign stock = origin.initial %}
+{% assign records = '' | split: ',' %}
+{% for item in site.data.entries %}
+  {% assign changed = item[1] %}
+  {% if changed.key == item[0] %}{% assign records = records | push: changed %}{% endif %}
+{% endfor %}
+{% for original in stock %}
+  {% assign key = original.key %}
+  {% unless site.data.entries[key] %}{% assign records = records | push: original %}{% endunless %}
+{% endfor %}
+{% assign records = records | sort: 'order' | reverse %}
+{% assign journals = records | where: 'kind', 'published' %}
+{% assign drafts = records | where: 'kind', 'preprint' %}
+{% assign notes = records | where: 'kind', 'note' %}
+{% assign papers = journals | concat: drafts | sort: 'order' | reverse %}
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -31,132 +50,92 @@
     <h2 id="published">已发表论文</h2>
     <a href="#preprints">预印本 ↓</a>
   </div>
-  <ol class="papers" reversed start="1">
-    <li id="paper-2310-05583">
-      <div class="number">[1]</div>
+  <ol class="papers" reversed start="{{ journals.size }}">
+  {% for p in journals %}{% assign n = forloop.rindex %}
+    {% assign heading = p.title %}
+    
+    {% assign target = p.url %}
+    {% assign pdf = p.url %}
+    {% if p.arxiv and p.arxiv != '' %}
+      {% assign target = 'https://arxiv.org/abs/' | append: p.arxiv %}
+      {% if pdf == '' or pdf == nil %}{% assign pdf = 'https://arxiv.org/pdf/' | append: p.arxiv %}{% endif %}
+    {% endif %}
+    {% if p.doi and p.doi != '' %}{% assign target = 'https://doi.org/' | append: p.doi %}{% endif %}
+    <li id="paper-{% if p.arxiv and p.arxiv != '' %}{{ p.arxiv | replace: '.', '-' | escape }}{% else %}{{ p.key | escape }}{% endif %}">
+      <div class="number">[{{ n }}]</div>
       <div class="cite">
-        <h3 lang="en"><a href="https://doi.org/10.1016/j.jmaa.2026.131007">New volume comparison results and volume growth rigidity of gradient Ricci almost solitons</a></h3>
-        <p class="authors" lang="en">Li Wen-Qi</p>
-        <p class="publication" lang="en"><a href="https://doi.org/10.1016/j.jmaa.2026.131007">J. Math. Anal. Appl. 566 (2027), no. 1, 131007</a></p>
-        <div class="links"><a href="https://doi.org/10.1016/j.jmaa.2026.131007">DOI</a><a href="https://arxiv.org/abs/2310.05583">arXiv:2310.05583</a><a href="https://arxiv.org/pdf/2310.05583" aria-label="PDF · New Volume Comparison Results and Volume Growth Rigidity of Gradient Ricci Almost Solitons">PDF</a></div>
+        <h3 lang="en">{% if target and target != '' %}<a href="{{ target | escape }}">{{ heading | escape }}</a>{% else %}{{ heading | escape }}{% endif %}</h3>
+        <p class="authors">{{ p.authors | escape }}</p>
+        {% if p.journal and p.journal != '' %}<p class="publication" lang="en">{% if p.doi and p.doi != '' %}<a href="{{ target | escape }}">{{ p.journal | escape }}</a>{% else %}{{ p.journal | escape }}{% endif %}</p>{% endif %}
+        <div class="links">
+          {% if p.doi and p.doi != '' %}<a href="{{ target | escape }}">DOI</a>{% endif %}
+          {% if p.arxiv and p.arxiv != '' %}<a href="https://arxiv.org/abs/{{ p.arxiv | escape }}">arXiv:{{ p.arxiv | escape }}</a>{% endif %}
+          {% if pdf and pdf != '' %}<a href="{{ pdf | escape }}" aria-label="PDF · {{ heading | escape }}">PDF</a>{% endif %}
+        </div>
+        {% assign summary = p.zh %}
+        {% if summary and summary != '' %}
         <details class="abstract">
           <summary>内容简介</summary>
-          <p>在完备黎曼流形上，当 Bakry–Émery Ricci 曲率的下界随点变化时，仍可建立体积比较定理。通过构造扭曲积模型空间，可进一步得到梯度 Ricci 几乎孤立子的体积增长刚性。</p>
+          <p>{{ summary | escape }}</p>
         </details>
+        {% endif %}
       </div>
     </li>
+  {% endfor %}
   </ol>
 </section>
 <section class="subpage" aria-labelledby="preprints">
   <div class="section-title">
     <h2 id="preprints">预印本</h2>
-    <div class="years"><a href="#y2026">2026</a><a href="#y2025">2025</a></div>
+    <div class="years">{% assign years = drafts | map: 'year' | uniq %}{% for y in years %}<a href="#y{{ y | escape }}">{{ y | escape }}</a>{% endfor %}</div>
   </div>
-  <section class="year" aria-labelledby="y2026">
-  <h3 id="y2026">2026</h3>
-  <ol class="papers" reversed start="8">
-    <li id="paper-2612-34941">
-      <div class="number">[8]</div>
+  {% assign nextNumber = drafts.size %}
+  {% for y in years %}
+  <section class="year" aria-labelledby="y{{ y | escape }}">
+    <h3 id="y{{ y | escape }}">{{ y | escape }}</h3>
+    <ol class="papers" reversed start="{{ nextNumber }}">
+      {% assign batch = drafts | where: 'year', y %}
+      {% for p in batch %}
+        {% assign n = nextNumber %}
+        {% assign heading = p.title %}
+    
+    {% assign target = p.url %}
+    {% assign pdf = p.url %}
+    {% if p.arxiv and p.arxiv != '' %}
+      {% assign target = 'https://arxiv.org/abs/' | append: p.arxiv %}
+      {% if pdf == '' or pdf == nil %}{% assign pdf = 'https://arxiv.org/pdf/' | append: p.arxiv %}{% endif %}
+    {% endif %}
+    {% if p.doi and p.doi != '' %}{% assign target = 'https://doi.org/' | append: p.doi %}{% endif %}
+    <li id="paper-{% if p.arxiv and p.arxiv != '' %}{{ p.arxiv | replace: '.', '-' | escape }}{% else %}{{ p.key | escape }}{% endif %}">
+      <div class="number">[{{ n }}]</div>
       <div class="cite">
-        <h3 lang="en"><a href="https://arxiv.org/abs/2612.34941">Distance distortion, heat kernel estimates and backward pseudolocality for complete Ricci flows with bounded scalar curvature</a></h3>
-        <p class="authors" lang="en">Wen-Qi Li, Yuanyuan Qu, Xingyu Song, Ling Wu</p>
-        
-        <div class="links"><a href="https://arxiv.org/abs/2612.34941">arXiv:2612.34941</a><a href="https://arxiv.org/pdf/2612.34941" aria-label="PDF · Distance distortion, heat kernel estimates and backward pseudolocality for complete Ricci flows with bounded scalar curvature">PDF</a></div>
+        <h3 lang="en">{% if target and target != '' %}<a href="{{ target | escape }}">{{ heading | escape }}</a>{% else %}{{ heading | escape }}{% endif %}</h3>
+        <p class="authors">{{ p.authors | escape }}</p>
+        {% if p.journal and p.journal != '' %}<p class="publication" lang="en">{% if p.doi and p.doi != '' %}<a href="{{ target | escape }}">{{ p.journal | escape }}</a>{% else %}{{ p.journal | escape }}{% endif %}</p>{% endif %}
+        <div class="links">
+          {% if p.doi and p.doi != '' %}<a href="{{ target | escape }}">DOI</a>{% endif %}
+          {% if p.arxiv and p.arxiv != '' %}<a href="https://arxiv.org/abs/{{ p.arxiv | escape }}">arXiv:{{ p.arxiv | escape }}</a>{% endif %}
+          {% if pdf and pdf != '' %}<a href="{{ pdf | escape }}" aria-label="PDF · {{ heading | escape }}">PDF</a>{% endif %}
+        </div>
+        {% assign summary = p.zh %}
+        {% if summary and summary != '' %}
         <details class="abstract">
           <summary>内容简介</summary>
-          <p>对标量曲率有界的完备 Ricci 流，我们在不假设初始熵有统一下界的条件下得到距离畸变估计，并证明热核的双边高斯估计和任意维数的向后伪局部性估计。</p>
+          <p>{{ summary | escape }}</p>
         </details>
+        {% endif %}
       </div>
     </li>
-    <li id="paper-2612-33116">
-      <div class="number">[7]</div>
-      <div class="cite">
-        <h3 lang="en"><a href="https://arxiv.org/abs/2612.33116">On the classification of four-dimensional κ-solutions to the Ricci flow</a></h3>
-        <p class="authors" lang="en">Wen-Qi Li, Yuanyuan Qu, Xingyu Song, Ling Wu</p>
-        
-        <div class="links"><a href="https://arxiv.org/abs/2612.33116">arXiv:2612.33116</a><a href="https://arxiv.org/pdf/2612.33116" aria-label="PDF · On the classification of four-dimensional κ-solutions to the Ricci flow">PDF</a></div>
-        <details class="abstract">
-          <summary>内容简介</summary>
-          <p>对向后渐近于收缩圆柱 ℝ² × S² 的四维 κ-解，流形紧致当且仅当二次模态的秩为二。此时，Bamler–Lai 渐近不变量在相差固定微分同胚和时间平移的意义下确定该流。</p>
-        </details>
-      </div>
-    </li>
-    <li id="paper-2610-37151">
-      <div class="number">[6]</div>
-      <div class="cite">
-        <h3 lang="en"><a href="https://arxiv.org/abs/2610.37151">Rigidity of Constant-Scalar-Curvature Ricci Shrinkers with Totally Geodesic Focal Set</a></h3>
-        <p class="authors" lang="en">Fengjiang Li, Wenqi Li, Jianyu Ou, Yuanyuan Qu, Guoqiang Wu, Detang Zhou</p>
-        
-        <div class="links"><a href="https://arxiv.org/abs/2610.37151">arXiv:2610.37151</a><a href="https://arxiv.org/pdf/2610.37151" aria-label="PDF · Rigidity of Constant-Scalar-Curvature Ricci Shrinkers with Totally Geodesic Focal Set">PDF</a></div>
-        <details class="abstract">
-          <summary>内容简介</summary>
-          <p>设一个完备连通的梯度收缩 Ricci 孤立子具有常标量曲率。若势函数的焦集全测地，则其万有覆盖等距分裂为紧 Einstein 流形与欧氏空间的乘积。</p>
-        </details>
-      </div>
-    </li>
-    <li id="paper-2610-11935">
-      <div class="number">[5]</div>
-      <div class="cite">
-        <h3 lang="en"><a href="https://arxiv.org/abs/2610.11935">Rigidity of Kähler-Ricci Solitons with Constant Scalar Curvature</a></h3>
-        <p class="authors" lang="en">Matheus Horácio, Wenqi Li, Jianyu Ou, Guoqiang Wu, Detang Zhou</p>
-        
-        <div class="links"><a href="https://arxiv.org/abs/2610.11935">arXiv:2610.11935</a><a href="https://arxiv.org/pdf/2610.11935" aria-label="PDF · Rigidity of Kähler-Ricci Solitons with Constant Scalar Curvature">PDF</a></div>
-        <details class="abstract">
-          <summary>内容简介</summary>
-          <p>对收缩型或扩张型的完备梯度 Kähler–Ricci 孤立子，若标量曲率为常数，则万有覆盖全纯等距分裂为 Kähler–Einstein 流形与复欧氏空间的乘积。</p>
-        </details>
-      </div>
-    </li>
-    <li id="paper-2609-36418">
-      <div class="number">[4]</div>
-      <div class="cite">
-        <h3 lang="en"><a href="https://arxiv.org/abs/2609.36418">Kähler–Ricci Shrinkers with Constant Scalar Curvature Are Rigid</a></h3>
-        <p class="authors" lang="en">Wenqi Li, Jianyu Ou, Guoqiang Wu, Detang Zhou</p>
-        
-        <div class="links"><a href="https://arxiv.org/abs/2609.36418">arXiv:2609.36418</a><a href="https://arxiv.org/pdf/2609.36418" aria-label="PDF · Kähler–Ricci Shrinkers with Constant Scalar Curvature Are Rigid">PDF</a></div>
-        <details class="abstract">
-          <summary>内容简介</summary>
-          <p>具有常标量曲率的完备梯度 Kähler–Ricci 收缩孤立子本身全纯等距分裂为 Kähler–Einstein 流形与复欧氏空间的乘积。在收缩常数归一化为 1/2 时，标量曲率等于前一因子的复维数。</p>
-        </details>
-      </div>
-    </li>
-    <li id="paper-2608-24394">
-      <div class="number">[3]</div>
-      <div class="cite">
-        <h3 lang="en"><a href="https://arxiv.org/abs/2608.24394">Positive Bakry–Émery Ricci Curvature on Homotopy Spheres</a></h3>
-        <p class="authors" lang="en">Wen-Qi Li</p>
-        
-        <div class="links"><a href="https://arxiv.org/abs/2608.24394">arXiv:2608.24394</a><a href="https://arxiv.org/pdf/2608.24394" aria-label="PDF · Positive Bakry–Émery Ricci Curvature on Homotopy Spheres">PDF</a></div>
-        <details class="abstract">
-          <summary>内容简介</summary>
-          <p>每个维数至少为七的光滑同伦球面都容许正 Bakry–Émery Ricci 曲率。在 8k + 1 和 8k + 2 维（k ≥ 1），其中一些同伦球面却不容许非负 Ricci 曲率度量，由此得到 Wei–Wylie 问题的反例。</p>
-        </details>
-      </div>
-    </li>
-  </ol>
+        {% assign nextNumber = nextNumber | minus: 1 %}
+      {% endfor %}
+    </ol>
   </section>
-  <section class="year" aria-labelledby="y2025">
-  <h3 id="y2025">2025</h3>
-  <ol class="papers" reversed start="2">
-    <li id="paper-2505-19113">
-      <div class="number">[2]</div>
-      <div class="cite">
-        <h3 lang="en"><a href="https://arxiv.org/abs/2505.19113">Heat kernel estimate on weighted Riemannian manifolds under lower N-Ricci curvature bounds with ε-range and it's application</a></h3>
-        <p class="authors" lang="en">Wen-Qi Li, Zhikai Zhang</p>
-        
-        <div class="links"><a href="https://arxiv.org/abs/2505.19113">arXiv:2505.19113</a><a href="https://arxiv.org/pdf/2505.19113" aria-label="PDF · Heat kernel estimate on weighted Riemannian manifolds under lower N-Ricci curvature bounds with ε-range and it's application">PDF</a></div>
-        <details class="abstract">
-          <summary>内容简介</summary>
-          <p>在 ε 范围的 N-Ricci 曲率下界条件下，我们证明加权热方程正解的抛物型 Harnack 不等式，得到加权热核的双边高斯估计，并给出加权 Laplace 算子的特征值下界。</p>
-        </details>
-      </div>
-    </li>
-  </ol>
-  </section>
+  {% endfor %}
 </section>
 </div>
 </main>
-<footer><span>更新于 2026 年 12 月 28 日</span>
+<footer><span>更新于 {{ site.time | date: '%s' | plus: 28800 | date: '%Y 年 %m 月 %d 日' }}</span>
+  <a href="editor.html#preprint">添加论文</a>
   <a href="https://github.com/WQLie/wqlie.github.io/edit/main/papers.html" title="在 GitHub 编辑，提交需有写入权限">在 GitHub 编辑本页</a>
 </footer>
 </body>

@@ -1,3 +1,22 @@
+---
+layout: null
+---
+{% assign origin = site.pages | where: 'name', 'editor.html' | first %}
+{% assign stock = origin.initial %}
+{% assign records = '' | split: ',' %}
+{% for item in site.data.entries %}
+  {% assign changed = item[1] %}
+  {% if changed.key == item[0] %}{% assign records = records | push: changed %}{% endif %}
+{% endfor %}
+{% for original in stock %}
+  {% assign key = original.key %}
+  {% unless site.data.entries[key] %}{% assign records = records | push: original %}{% endunless %}
+{% endfor %}
+{% assign records = records | sort: 'order' | reverse %}
+{% assign journals = records | where: 'kind', 'published' %}
+{% assign drafts = records | where: 'kind', 'preprint' %}
+{% assign notes = records | where: 'kind', 'note' %}
+{% assign papers = journals | concat: drafts | sort: 'order' | reverse %}
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -27,9 +46,43 @@
 <main>
 <section class="subpage" aria-labelledby="notes">
   <div class="section-title"><h2 id="notes">讲义</h2></div>
+{% if notes.size > 0 %}<ol class="papers" reversed start="{{ notes.size }}">
+    {% for p in notes %}{% assign n = forloop.rindex %}
+    {% assign heading = p.title %}
+    
+    {% assign target = p.url %}
+    {% assign pdf = p.url %}
+    {% if p.arxiv and p.arxiv != '' %}
+      {% assign target = 'https://arxiv.org/abs/' | append: p.arxiv %}
+      {% if pdf == '' or pdf == nil %}{% assign pdf = 'https://arxiv.org/pdf/' | append: p.arxiv %}{% endif %}
+    {% endif %}
+    {% if p.doi and p.doi != '' %}{% assign target = 'https://doi.org/' | append: p.doi %}{% endif %}
+    <li id="note-{% if p.arxiv and p.arxiv != '' %}{{ p.arxiv | replace: '.', '-' | escape }}{% else %}{{ p.key | escape }}{% endif %}">
+      <div class="number">[{{ n }}]</div>
+      <div class="cite">
+        <h3>{% if target and target != '' %}<a href="{{ target | escape }}">{{ heading | escape }}</a>{% else %}{{ heading | escape }}{% endif %}</h3>
+        <p class="authors">{{ p.authors | escape }}{% if p.authors and p.authors != '' %}<span aria-hidden="true"> · </span>{% endif %}<time datetime="{{ p.year | escape }}">{{ p.year | escape }}</time></p>
+        {% if p.journal and p.journal != '' %}<p class="publication" lang="en">{% if p.doi and p.doi != '' %}<a href="{{ target | escape }}">{{ p.journal | escape }}</a>{% else %}{{ p.journal | escape }}{% endif %}</p>{% endif %}
+        <div class="links">
+          {% if p.doi and p.doi != '' %}<a href="{{ target | escape }}">DOI</a>{% endif %}
+          {% if p.arxiv and p.arxiv != '' %}<a href="https://arxiv.org/abs/{{ p.arxiv | escape }}">arXiv:{{ p.arxiv | escape }}</a>{% endif %}
+          {% if pdf and pdf != '' %}<a href="{{ pdf | escape }}" aria-label="PDF · {{ heading | escape }}">PDF</a>{% endif %}
+        </div>
+        {% assign summary = p.zh %}
+        {% if summary and summary != '' %}
+        <details class="abstract">
+          <summary>内容简介</summary>
+          <p>{{ summary | escape }}</p>
+        </details>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>{% endif %}
 </section>
 </main>
-<footer><span>更新于 2026 年 12 月 28 日</span>
+<footer><span>更新于 {{ site.time | date: '%s' | plus: 28800 | date: '%Y 年 %m 月 %d 日' }}</span>
+  <a href="editor.html#note">添加讲义</a>
   <a href="https://github.com/WQLie/wqlie.github.io/edit/main/lecture-notes.html" title="在 GitHub 编辑，提交需有写入权限">在 GitHub 编辑本页</a>
 </footer>
 </body>
